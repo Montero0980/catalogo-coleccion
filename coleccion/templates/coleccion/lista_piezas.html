@@ -1,0 +1,19 @@
+{% extends 'coleccion/base.html' %}
+
+{% block content %}
+  <h1>Mi Colección</h1>
+
+  {% if piezas %}
+    <ul>
+      {% for pieza in piezas %}
+        <li>
+          <a href="{% url 'detalle_pieza' pieza.pk %}"><strong>{{ pieza.nombre }}</strong></a>
+          — {{ pieza.serie }} ({{ pieza.get_tipo_display }} · {{ pieza.get_estado_display }})
+          {% if pieza.precio_compra %} — ${{ pieza.precio_compra }}{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Aún no tienes piezas registradas. <a href="{% url 'crear_pieza' %}">Agrega la primera</a>.</p>
+  {% endif %}
+{% endblock %}

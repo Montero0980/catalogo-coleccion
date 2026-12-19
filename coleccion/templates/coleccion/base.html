@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Catálogo de Manga y Figuras</title>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{% url 'lista_piezas' %}">Mi Catálogo</a> |
+      <a href="{% url 'crear_pieza' %}">+ Agregar pieza</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
