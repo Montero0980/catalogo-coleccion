@@ -3,6 +3,49 @@
 {% block content %}
   <h1>Mi Colección</h1>
 
+  <!-- Resumen de estadísticas -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">En colección</span>
+      <strong class="stat-value">{{ total_coleccion }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Valor invertido</span>
+      <strong class="stat-value price">${{ valor_total|floatformat:2 }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">En Wishlist</span>
+      <strong class="stat-value">{{ total_wishlist }}</strong>
+    </div>
+  </section>
+
+  <!-- Barra de búsqueda y filtros -->
+  <form method="get" class="filter-bar">
+    <input
+      type="text"
+      name="q"
+      placeholder="Buscar por nombre o serie..."
+      value="{{ busqueda }}"
+    >
+
+    <select name="tipo">
+      <option value="">Todos los tipos</option>
+      <option value="manga" {% if tipo_seleccionado == 'manga' %}selected{% endif %}>Manga</option>
+      <option value="figura" {% if tipo_seleccionado == 'figura' %}selected{% endif %}>Figura</option>
+    </select>
+
+    <select name="estado">
+      <option value="">Todos los estados</option>
+      <option value="coleccion" {% if estado_seleccionado == 'coleccion' %}selected{% endif %}>En colección</option>
+      <option value="wishlist" {% if estado_seleccionado == 'wishlist' %}selected{% endif %}>Wishlist</option>
+      <option value="vendido" {% if estado_seleccionado == 'vendido' %}selected{% endif %}>Vendido</option>
+    </select>
+
+    <button type="submit" class="btn">Filtrar</button>
+    <a href="{% url 'lista_piezas' %}" class="btn btn-secondary">Limpiar</a>
+  </form>
+
+  <!-- Cuadrícula de piezas -->
   {% if piezas %}
     <div class="grid">
       {% for pieza in piezas %}
@@ -18,12 +61,14 @@
             <p class="card-meta">{{ pieza.serie }}</p>
             {% if pieza.precio_compra %}
               <p class="price">${{ pieza.precio_compra }}</p>
+            {% elif pieza.precio_objetivo %}
+              <p class="card-meta">Objetivo: ${{ pieza.precio_objetivo }}</p>
             {% endif %}
           </div>
         </a>
       {% endfor %}
     </div>
   {% else %}
-    <p>Aún no tienes piezas registradas. <a href="{% url 'crear_pieza' %}">Agrega la primera</a>.</p>
+    <p>No se encontraron piezas con esos filtros. <a href="{% url 'lista_piezas' %}">Ver todas</a>.</p>
   {% endif %}
 {% endblock %}
