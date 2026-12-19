@@ -2,10 +2,14 @@
 
 {% block content %}
   <h1>Eliminar pieza</h1>
-  <p>¿Seguro que quieres eliminar <strong>{{ pieza.nombre }}</strong> ({{ pieza.serie }})?</p>
-  <form method="post">
-    {% csrf_token %}
-    <button type="submit">Sí, eliminar</button>
-    <a href="{% url 'detalle_pieza' pieza.pk %}">Cancelar</a>
-  </form>
+  <div class="form-box">
+    <p>¿Seguro que quieres eliminar <strong>{{ pieza.nombre }}</strong> ({{ pieza.serie }})?</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'detalle_pieza' pieza.pk %}" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}

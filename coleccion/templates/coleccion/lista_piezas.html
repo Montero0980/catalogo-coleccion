@@ -4,15 +4,25 @@
   <h1>Mi Colección</h1>
 
   {% if piezas %}
-    <ul>
+    <div class="grid">
       {% for pieza in piezas %}
-        <li>
-          <a href="{% url 'detalle_pieza' pieza.pk %}"><strong>{{ pieza.nombre }}</strong></a>
-          — {{ pieza.serie }} ({{ pieza.get_tipo_display }} · {{ pieza.get_estado_display }})
-          {% if pieza.precio_compra %} — ${{ pieza.precio_compra }}{% endif %}
-        </li>
+        <a href="{% url 'detalle_pieza' pieza.pk %}" class="card">
+          {% if pieza.foto %}
+            <img src="{{ pieza.foto.url }}" alt="{{ pieza.nombre }}" class="card-img">
+          {% else %}
+            <div class="no-img">Sin foto</div>
+          {% endif %}
+          <div class="card-body">
+            <span class="badge">{{ pieza.get_tipo_display }} · {{ pieza.get_estado_display }}</span>
+            <h2 class="card-title">{{ pieza.nombre }}</h2>
+            <p class="card-meta">{{ pieza.serie }}</p>
+            {% if pieza.precio_compra %}
+              <p class="price">${{ pieza.precio_compra }}</p>
+            {% endif %}
+          </div>
+        </a>
       {% endfor %}
-    </ul>
+    </div>
   {% else %}
     <p>Aún no tienes piezas registradas. <a href="{% url 'crear_pieza' %}">Agrega la primera</a>.</p>
   {% endif %}

@@ -1,17 +1,18 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Catálogo de Manga y Figuras</title>
+  <link rel="stylesheet" href="{% static 'coleccion/styles.css' %}">
 </head>
 <body>
   <header>
     <nav>
-      <a href="{% url 'lista_piezas' %}">Mi Catálogo</a> |
-      <a href="{% url 'crear_pieza' %}">+ Agregar pieza</a>
+      <a href="{% url 'lista_piezas' %}" class="logo">Mi Catálogo</a>
+      <a href="{% url 'crear_pieza' %}" class="btn">+ Agregar pieza</a>
     </nav>
-    <hr>
   </header>
 
   <main>
